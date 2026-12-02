@@ -227,7 +227,7 @@ export const projects: readonly Project[] = [
             },
             {
               type: "image",
-              src: "/projects/clinicbook/admin-doctors.png",
+              src: "/projects/clinicbook/admin-doctors.avif",
               alt: "The admin doctors table, listing each doctor with their specialty and clinic.",
               caption: "The doctors table",
               width: 1440,
