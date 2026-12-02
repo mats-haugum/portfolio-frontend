@@ -13,19 +13,19 @@ export default function Expertise() {
             key={item.title}
             delay={i * 0.1}
             // if you want to use hover effect: add hover:border-accent/50 to className
-            className="rounded-2xl border border-border p-6 transition-colors"
+            className="rounded-2xl border border-border bg-surface p-6 transition-colors"
           >
             <h3 className="text-lg font-semibold text-foreground">
               {item.title}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
+            <p className="mt-3 text-base leading-relaxed text-muted">
               {item.description}
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {item.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-full border border-border px-3 py-1 font-mono text-[11px] text-muted"
+                  className="rounded-full border border-transparent bg-accent/13 px-[0.8rem] py-[0.3rem] font-mono text-[13px] text-foreground"
                 >
                   {tag}
                 </li>

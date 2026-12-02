@@ -17,7 +17,7 @@ export default function SectionHeading({
 }) {
   return (
     <Reveal className="mb-16">
-      <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
+      <p className="font-mono text-sm uppercase tracking-[0.3em] text-accent">
         {method} {path} <span className="text-muted">{status}</span>
       </p>
       <Heading className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">

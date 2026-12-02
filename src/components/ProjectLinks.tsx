@@ -45,7 +45,7 @@ export default function ProjectLinks({
           view repo
         </ExternalLink>
       ) : (
-        <span className="relative z-10 font-mono text-xs uppercase tracking-widest text-muted">
+        <span className="relative z-10 font-mono text-sm uppercase tracking-widest text-muted">
           [ repo coming soon ]
         </span>
       )}

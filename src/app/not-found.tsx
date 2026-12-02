@@ -9,18 +9,18 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="mx-auto flex max-w-6xl flex-col items-start px-6 pb-32 pt-40 sm:px-10">
-      <p className="font-mono text-xs uppercase tracking-[0.3em] text-danger">
+      <p className="font-mono text-sm uppercase tracking-[0.3em] text-danger">
         HTTP/1.1 404 Not Found
       </p>
       <h1 className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
         Route not found
       </h1>
-      <p className="mt-4 max-w-xl text-sm text-muted sm:text-base">
+      <p className="mt-4 max-w-xl text-base text-muted sm:text-lg">
         The page you requested doesn&apos;t exist. Here are the routes that
         do.
       </p>
 
-      <div className="mt-10 w-full max-w-md rounded-2xl border border-border bg-background/40 p-6 text-left font-mono text-xs leading-relaxed text-muted sm:text-sm">
+      <div className="mt-10 w-full max-w-md rounded-2xl border border-border bg-background/40 p-6 text-left font-mono text-sm leading-relaxed text-muted sm:text-base">
         <p>{"{"}</p>
         <p className="pl-4">
           <span className="text-accent">&quot;available_routes&quot;</span>: [

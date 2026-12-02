@@ -20,9 +20,9 @@ export default function Projects() {
             // The card reads as one affordance for the case study, so it and the
             // case-study link light up together. Hovering an outbound link
             // (live demo / view repo) releases both — you're headed elsewhere.
-            className="group relative overflow-hidden rounded-2xl border border-border transition-colors hover:border-foreground/30 has-[[data-external]:hover]:border-border"
+            className="group relative overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-foreground/30 has-[[data-external]:hover]:border-border"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-background/40 px-6 py-3 font-mono text-xs uppercase tracking-widest">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-background/40 px-6 py-3 font-mono text-sm uppercase tracking-widest">
               <span className="text-muted">
                 <span className="text-accent">GET</span> /projects/
                 {project.slug}
@@ -37,12 +37,12 @@ export default function Projects() {
                 <h3 className="text-xl font-semibold text-foreground">
                   {project.title}
                 </h3>
-                <span className="font-mono text-xs text-muted">
+                <span className="font-mono text-sm text-muted">
                   {project.context}
                 </span>
               </div>
 
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
                 {project.description}
               </p>
 
@@ -50,7 +50,7 @@ export default function Projects() {
                 {project.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="rounded-full border border-border px-3 py-1 font-mono text-[11px] text-muted"
+                    className="rounded-full border border-transparent bg-accent/13 px-[0.8rem] py-[0.3rem] font-mono text-[13px] text-foreground"
                   >
                     {tag}
                   </li>

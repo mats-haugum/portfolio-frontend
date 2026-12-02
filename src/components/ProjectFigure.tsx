@@ -52,7 +52,7 @@ export default function ProjectFigure({
       )}
 
       {item.caption || item.type === "video" ? (
-        <figcaption className="border-t border-border/60 bg-background/40 px-5 py-3 font-mono text-xs text-muted">
+        <figcaption className="border-t border-border/60 bg-background/40 px-5 py-3 font-mono text-sm text-muted">
           {item.caption}
           {item.type === "video" ? (
             <>

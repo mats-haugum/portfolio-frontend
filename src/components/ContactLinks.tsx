@@ -8,7 +8,7 @@ export default function ContactLinks({ className }: { className?: string }) {
         <ExternalLink
           key={link.label}
           href={link.href}
-          className="font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-accent"
+          className="font-mono text-sm uppercase tracking-widest text-muted transition-colors hover:text-accent"
         >
           {link.label}
         </ExternalLink>

@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <a
           href={`mailto:${contact.email}`}
-          className="font-mono text-xs text-muted transition-colors hover:text-accent"
+          className="font-mono text-sm text-muted transition-colors hover:text-accent"
         >
           {contact.email}
         </a>
@@ -15,7 +15,7 @@ export default function Footer() {
         <ContactLinks />
       </div>
 
-      <p className="mt-6 font-mono text-xs text-muted">
+      <p className="mt-6 font-mono text-sm text-muted">
         © {new Date().getFullYear()} — Built with Next.js
       </p>
     </footer>

@@ -50,9 +50,9 @@ export default function ProjectCaseStudy({
       />
 
       <Reveal>
-        <p className="font-mono text-xs text-muted">{project.context}</p>
+        <p className="font-mono text-sm text-muted">{project.context}</p>
 
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
           {caseStudy.overview}
         </p>
 
@@ -60,7 +60,7 @@ export default function ProjectCaseStudy({
           {project.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-full border border-border px-3 py-1 font-mono text-[11px] text-muted"
+              className="rounded-full border border-transparent bg-accent/13 px-[0.8rem] py-[0.3rem] font-mono text-[13px] text-foreground"
             >
               {tag}
             </li>
@@ -82,7 +82,7 @@ export default function ProjectCaseStudy({
         </ProjectLinks>
 
         {project.demoNote ? (
-          <p className="mt-3 font-mono text-xs text-muted">
+          <p className="mt-3 font-mono text-sm text-muted">
             {project.demoNote}
           </p>
         ) : null}
@@ -97,7 +97,7 @@ export default function ProjectCaseStudy({
           {section.body.map((paragraph, j) => (
             <p
               key={j}
-              className="mt-4 max-w-3xl text-sm leading-relaxed text-muted"
+              className="mt-4 max-w-3xl text-lg leading-relaxed text-muted"
             >
               {paragraph}
             </p>

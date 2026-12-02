@@ -51,7 +51,7 @@ export default function Nav() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`font-mono text-xs tracking-widest uppercase transition-colors hover:text-foreground ${
+                className={`font-mono text-sm tracking-widest uppercase transition-colors hover:text-foreground ${
                   active ? "text-foreground" : "text-muted"
                 }`}
               >
@@ -66,7 +66,7 @@ export default function Nav() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
-          className="font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-foreground sm:hidden"
+          className="font-mono text-sm uppercase tracking-widest text-muted transition-colors hover:text-foreground sm:hidden"
         >
           {open ? "// close" : "// menu"}
         </button>
@@ -86,7 +86,7 @@ export default function Nav() {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`py-2 font-mono text-xs tracking-widest uppercase transition-colors hover:text-foreground ${
+              className={`py-2 font-mono text-sm tracking-widest uppercase transition-colors hover:text-foreground ${
                 active ? "text-foreground" : "text-muted"
               }`}
             >
