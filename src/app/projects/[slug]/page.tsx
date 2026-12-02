@@ -27,14 +27,18 @@ export async function generateMetadata(
       description: project.description,
       url: `/projects/${slug}`,
       type: "article",
-      images: [
-        {
-          url: project.caseStudy.ogImage,
-          width: 1200,
-          height: 630,
-          alt: project.title,
-        },
-      ],
+      ...(project.caseStudy.ogImage
+        ? {
+            images: [
+              {
+                url: project.caseStudy.ogImage,
+                width: 1200,
+                height: 630,
+                alt: project.title,
+              },
+            ],
+          }
+        : {}),
     },
   };
 }

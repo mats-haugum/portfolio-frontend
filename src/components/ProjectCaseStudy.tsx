@@ -3,7 +3,12 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import ProjectLinks from "@/components/ProjectLinks";
 import ProjectFigure from "@/components/ProjectFigure";
-import { profile, type CaseStudy, type Project } from "@/lib/data";
+import {
+  profile,
+  projectStatusLine,
+  type CaseStudy,
+  type Project,
+} from "@/lib/data";
 
 export default function ProjectCaseStudy({
   project,
@@ -14,10 +19,13 @@ export default function ProjectCaseStudy({
 
   const projectJsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    // A project still in planning isn't an application yet, so don't claim one.
+    "@type": project.status === "live" ? "WebApplication" : "CreativeWork",
     name: project.title,
     description: project.description,
-    applicationCategory: "BusinessApplication",
+    ...(project.status === "live"
+      ? { applicationCategory: "BusinessApplication" }
+      : {}),
     ...(project.demo ? { url: project.demo } : {}),
     author: {
       "@type": "Person",
@@ -38,6 +46,7 @@ export default function ProjectCaseStudy({
         as="h1"
         path={`/projects/${project.slug}`}
         title={project.title}
+        status={projectStatusLine[project.status]}
       />
 
       <Reveal>
@@ -94,26 +103,28 @@ export default function ProjectCaseStudy({
             </p>
           ))}
 
-          <div
-            className={
-              section.media.length > 1
-                ? "mt-6 grid gap-6 md:grid-cols-2"
-                : "mt-6"
-            }
-          >
-            {section.media.map((item, j) => (
-              <ProjectFigure
-                key={item.src}
-                item={item}
-                preload={i === 0 && j === 0}
-                sizes={
-                  section.media.length > 1
-                    ? "(min-width: 768px) 50vw, 100vw"
-                    : "(min-width: 1024px) 1120px, 100vw"
-                }
-              />
-            ))}
-          </div>
+          {section.media.length > 0 ? (
+            <div
+              className={
+                section.media.length > 1
+                  ? "mt-6 grid gap-6 md:grid-cols-2"
+                  : "mt-6"
+              }
+            >
+              {section.media.map((item, j) => (
+                <ProjectFigure
+                  key={item.src}
+                  item={item}
+                  preload={i === 0 && j === 0}
+                  sizes={
+                    section.media.length > 1
+                      ? "(min-width: 768px) 50vw, 100vw"
+                      : "(min-width: 1024px) 1120px, 100vw"
+                  }
+                />
+              ))}
+            </div>
+          ) : null}
         </Reveal>
       ))}
     </section>

@@ -1,5 +1,5 @@
-// Real CV content for Mats Haugum's portfolio.
 
+// Real CV content for Mats Haugum's portfolio.
 export interface NavItem {
   label: string;
   href: string;
@@ -123,12 +123,25 @@ export interface CaseStudySection {
 
 export interface CaseStudy {
   overview: string;
-  ogImage: string;
+  // null until there's a screenshot worth sharing; the page then omits og:image.
+  ogImage: string | null;
   sections: readonly CaseStudySection[];
 }
 
+// Rendered as the mock HTTP status on the project card and case-study heading:
+// a shipped project answers 200, one still in planning answers 202 Accepted.
+export type ProjectStatus = "live" | "planning";
+
+export const projectStatusLine = {
+  live: "200 OK",
+  planning: "202 Accepted",
+} as const satisfies Record<ProjectStatus, string>;
+
+export type StatusLine = (typeof projectStatusLine)[ProjectStatus];
+
 export interface Project {
   slug: string;
+  status: ProjectStatus;
   title: string;
   context: string;
   description: string;
@@ -142,6 +155,7 @@ export interface Project {
 export const projects: readonly Project[] = [
   {
     slug: "clinicbook",
+    status: "live",
     title: "ClinicBook",
     context: "Year-2 exam project — Noroff, 2026",
     description:
@@ -255,6 +269,57 @@ export const projects: readonly Project[] = [
               height: 1186,
             },
           ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "ask-your-money",
+    status: "planning",
+    title: "Ask Your Money",
+    context: "Personal project — in planning, 2026",
+    description:
+      "A planned app for asking questions about your own bank transactions in plain language. So far I've set up the piece I was least sure of: a quantized Gemma 4 model running locally on my Ubuntu server, with a system prompt that keeps it to questions about your money.",
+    tags: [
+      "Gemma 4 E4B",
+      "4-bit quantization",
+      "llama.cpp",
+      "Vulkan",
+      "Local LLM",
+      "System prompt design",
+      "Ubuntu",
+    ],
+    href: null,
+    demo: null,
+    demoNote: null,
+    caseStudy: {
+      overview:
+        "Ask Your Money is an app I've planned but not built yet. You import your bank transactions and ask things like \"How much did I spend on groceries in September compared to August?\". Before writing any app code I wanted to know whether a small model could run on my own hardware, so I set up the local LLM first. This page covers what's running and how I plan to build the rest.",
+      ogImage: null,
+      sections: [
+        {
+          heading: "Running the model locally",
+          body: [
+            "The model is Gemma 4 E4B with 4-bit quantization, running on my Ubuntu server with 32 GB of RAM and an integrated GPU. It uses about 5.1 GB of memory, which leaves plenty of room for the rest of the app on the same machine.",
+            "With the GPU (Vulkan) it reads a prompt at about 142 tokens per second and writes the reply at about 13.5 tokens per second. On the CPU alone that drops to about 62 and 11.2. The GPU more than doubles prompt reading but barely changes writing, so a 200-token answer takes roughly 15 to 18 seconds either way. That's slow enough that answers need to stream in, not appear all at once.",
+          ],
+          media: [],
+        },
+        {
+          heading: "Keeping the model on topic",
+          body: [
+            "I wrote and tested the system prompt so the model only answers questions about the user's own finances and turns down anything else. A finance assistant that will also write poems or answer general trivia is harder to trust and easier to misuse.",
+          ],
+          media: [],
+        },
+        {
+          heading: "How the app will work",
+          body: [
+            "The model will never touch the database. Instead it picks from a small set of typed tools, such as total spending in a category for a date range, spending per category, or recurring charges. The backend runs the tool and the model writes the answer from the result, so every number comes from the database, not from the model.",
+            "Each tool is a parameterized query that is always filtered by the logged-in user, and the user id comes from the session, never from the model. There is no text-to-SQL. Tools return totals rather than raw rows where they can, and the system prompt will tell the model to say it couldn't find something instead of estimating.",
+            "The planned stack is a Java and Spring Boot backend using Spring AI for tool calling, PostgreSQL for the data, and a Next.js front end that streams the answer and shows which tools ran under each reply. Running the model locally means no bank data has to leave the machine.",
+          ],
+          media: [],
         },
       ],
     },

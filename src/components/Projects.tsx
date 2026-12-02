@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { projects } from "@/lib/data";
+import { projects, projectStatusLine } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import ProjectLinks from "@/components/ProjectLinks";
@@ -27,7 +27,9 @@ export default function Projects() {
                 <span className="text-accent">GET</span> /projects/
                 {project.slug}
               </span>
-              <span className="text-muted">200 OK</span>
+              <span className="text-muted">
+                {projectStatusLine[project.status]}
+              </span>
             </div>
 
             <div className="p-6">
