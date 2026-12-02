@@ -376,15 +376,15 @@ export const education: readonly TimelineEntry[] = [
     org: "Noroff",
     period: "2024 — 2026",
     description:
-      "Two-year, full-time program covering backend and frontend technologies, database technologies, and REST APIs — taught primarily in Express.js and Sequelize, with the year-2 exam project built in C# and ASP.NET Core.",
-    highlight: "A average — both year-end exam projects graded A",
+      "Two-year, full-time program covering backend and frontend technologies, database technologies, and REST APIs - taught primarily in Express.js and Sequelize, with the year-2 exam project built in C# and ASP.NET Core.",
+    highlight: "A average - both year-end exam projects graded A",
   },
   {
     title: "Higher Professional Degree, Network & IT Security",
     org: "Noroff",
     period: "2022 — 2024",
     description:
-      "Foundation in networking, systems administration, and security fundamentals — the knowledge i have from IT security informs how I design and deploy backend systems.",
+      "Foundation in networking, systems administration, and security fundamentals - the knowledge i have from IT security informs how I design and deploy backend systems.",
   },
 ];
 
@@ -394,21 +394,21 @@ export const experience: readonly TimelineEntry[] = [
     org: "Overhalla Kulturskole",
     period: "2019 — 2021",
     description:
-      "Taught bass to individual students and assisted in larger group sessions — adapting lessons to each student and communicating with students and parents alike.",
+      "Taught bass to individual students and assisted in larger group sessions - adapting lessons to each student and communicating with students and parents alike.",
   },
   {
     title: "Musician / Project Worker",
     org: "NAV Midtre Namdal",
     period: "2015 — 2017",
     description:
-      "Worked with young people facing different challenges through music and band projects — building trust and adapting to each participant's situation.",
+      "Worked with young people facing different challenges through music and band projects - building trust and adapting to each participant's situation.",
   },
   {
     title: "Telecom Technician",
     org: "Midnoco AS",
     period: "2013 — 2015",
     description:
-      "Maintained phone, ADSL, and fiber lines, installed routers, and guided customers through their setups — hands-on troubleshooting in the field.",
+      "Maintained phone, ADSL, and fiber lines, installed routers, and guided customers through their setups - hands-on troubleshooting in the field.",
   },
 ];
 
