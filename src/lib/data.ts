@@ -384,7 +384,7 @@ export const education: readonly TimelineEntry[] = [
     org: "Noroff",
     period: "2022 - 2024",
     description:
-      "Foundation in networking, systems administration, and security fundamentals - the knowledge i have from IT security informs how I design and deploy backend systems.",
+      "Foundation in networking, systems administration, and security fundamentals - the knowledge I have from IT security informs how I design and deploy backend systems.",
   },
 ];
 
