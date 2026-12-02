@@ -51,6 +51,7 @@ export const expertise: readonly ExpertiseArea[] = [
       "Node.js",
       "Express.js",
       "Sequelize",
+      "Python",
     ],
   },
   {
@@ -74,12 +75,39 @@ export const expertise: readonly ExpertiseArea[] = [
     ],
   },
   {
+    title: "IT Security",
+    description:
+      "Knowing how systems get attacked and investigated, so the services I build are harder to break and easier to audit.",
+    tags: [
+      "Network Security",
+      "Cloud Security",
+      "Penetration Testing",
+      "Computer Forensics",
+      "Wireshark",
+    ],
+  },
+  {
+    title: "Infrastructure & Cloud",
+    description:
+      "Setting up and running the servers, networks and cloud resources that applications run on, on both Linux and Windows.",
+    tags: [
+      "Linux Server",
+      "Microsoft Servers",
+      "Network Administration",
+      "Cloud Networking",
+      "Virtual Machines",
+      "Virtualization",
+      "Azure",
+      "Cloud Services",
+      "Cloud Storage",
+    ],
+  },
+  {
     title: "Tools & Methods",
     description:
       "The habits and tooling that keep a codebase maintainable as it grows, and the workflows that keep a team shipping.",
     tags: [
       "AI-Assisted Development",
-      "Linux",
       "Git",
       "Docker",
       "Jira",
@@ -88,7 +116,6 @@ export const expertise: readonly ExpertiseArea[] = [
       "Microservices",
       "JWT",
       "WebSockets",
-      "Azure",
     ],
   },
 ];
