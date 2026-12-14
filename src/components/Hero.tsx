@@ -22,7 +22,7 @@ export default function Hero() {
       </Reveal>
 
       <Reveal mode="mount" delay={0.1}>
-        <h1 className="mt-6 text-6xl font-black uppercase leading-[0.9] tracking-tight text-foreground sm:text-8xl md:text-9xl">
+        <h1 className="mt-6 text-5xl font-extrabold uppercase leading-[0.9] tracking-tight text-foreground sm:text-7xl md:text-8xl">
           {profile.name}
         </h1>
       </Reveal>
@@ -56,12 +56,6 @@ export default function Hero() {
           <span className="text-foreground">
             [&quot;{profile.interests.join('", "')}&quot;]
           </span>
-          ,
-        </p>
-        <p className="pl-4">
-          <span className="text-accent">&quot;open_to_work&quot;</span>
-          {": "}
-          <span className="text-foreground">true</span>
         </p>
         <p>{"}"}</p>
       </Reveal>
