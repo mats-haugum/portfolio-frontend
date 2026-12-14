@@ -1,0 +1,12 @@
+flowchart LR
+  classDef symptom fill:#2a1a1a,stroke:#b5534a,color:#e8c9c4
+  classDef cause fill:#1f2228,stroke:#5a5650,color:#e6e0d4
+  classDef fix fill:#2a2416,stroke:#e5ac1f,color:#f3e6c4
+
+  A1[Weekly update job<br/>silently dead for a month] --> A2[Broken first line +<br/>no mail server, so cron<br/>discarded every error] --> A3[Every scheduled job<br/>now logs to a file]
+  B1[Game server restart<br/>hangs forever] --> B2[Leftover Wine processes<br/>from the last run block<br/>the new one] --> B3[Cleanup hook runs<br/>on every stop]
+  C1[CPU at 90 °C<br/>on 13% load] --> C2[AMD energy setting stuck on<br/>performance, so clocks<br/>were pinned at max boost] --> C3[balance_power via systemd<br/>→ ~52 °C, same load]
+
+  class A1,B1,C1 symptom
+  class A2,B2,C2 cause
+  class A3,B3,C3 fix

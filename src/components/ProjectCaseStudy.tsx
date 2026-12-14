@@ -88,45 +88,58 @@ export default function ProjectCaseStudy({
         ) : null}
       </Reveal>
 
-      {caseStudy.sections.map((section, i) => (
-        <Reveal key={section.heading} delay={i * 0.1} className="mt-20">
-          <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">
-            {section.heading}
-          </h2>
+      {caseStudy.sections.map((section, i) => {
+        // Diagrams share the text's reading column and are centred in it, so
+        // text and picture line up on one axis. Screenshots and video keep the
+        // full width they need to stay legible.
+        const allDiagrams =
+          section.media.length > 0 &&
+          section.media.every((item) => item.type === "image" && item.diagram);
 
-          {section.body.map((paragraph, j) => (
-            <p
-              key={j}
-              className="mt-4 max-w-3xl text-lg leading-relaxed text-muted"
-            >
-              {paragraph}
-            </p>
-          ))}
+        return (
+          <Reveal
+            key={section.heading}
+            delay={Math.min(i, 2) * 0.1}
+            className="mt-20"
+          >
+            <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">
+              {section.heading}
+            </h2>
 
-          {section.media.length > 0 ? (
-            <div
-              className={
-                section.media.length > 1
-                  ? "mt-6 grid gap-6 md:grid-cols-2"
-                  : "mt-6"
-              }
-            >
-              {section.media.map((item, j) => (
-                <ProjectFigure
-                  key={item.src}
-                  item={item}
-                  preload={i === 0 && j === 0}
-                  sizes={
-                    section.media.length > 1
-                      ? "(min-width: 768px) 50vw, 100vw"
-                      : "(min-width: 1024px) 1120px, 100vw"
-                  }
-                />
-              ))}
-            </div>
-          ) : null}
-        </Reveal>
-      ))}
+            {section.body.map((paragraph, j) => (
+              <p
+                key={j}
+                className="mt-4 max-w-3xl text-lg leading-relaxed text-muted"
+              >
+                {paragraph}
+              </p>
+            ))}
+
+            {section.media.length > 0 ? (
+              <div
+                className={`mt-6${allDiagrams ? " max-w-3xl" : ""}${
+                  section.media.length > 1 ? " grid gap-6 md:grid-cols-2" : ""
+                }`}
+              >
+                {section.media.map((item, j) => (
+                  <ProjectFigure
+                    key={item.src}
+                    item={item}
+                    preload={i === 0 && j === 0}
+                    sizes={
+                      section.media.length > 1
+                        ? allDiagrams
+                          ? "(min-width: 768px) 384px, 100vw"
+                          : "(min-width: 768px) 50vw, 100vw"
+                        : "(min-width: 1024px) 1120px, 100vw"
+                    }
+                  />
+                ))}
+              </div>
+            ) : null}
+          </Reveal>
+        );
+      })}
     </section>
   );
 }

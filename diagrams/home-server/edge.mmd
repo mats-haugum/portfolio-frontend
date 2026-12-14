@@ -1,0 +1,21 @@
+flowchart TB
+  classDef accent fill:#2a2416,stroke:#e5ac1f,color:#f3e6c4
+  classDef muted fill:#1a1c21,stroke:#3d3a35,color:#9a9488,stroke-dasharray:4 3
+
+  V([Visitor]) --> CF[Cloudflare edge<br/>TLS · CDN · firewall]
+  CF <-->|"outbound-only tunnel"| E
+
+  subgraph S[" My server · no inbound ports open "]
+    E[Edge reverse proxy<br/>routes by URL path]
+    E -->|"/projects/clinicbook"| A[ClinicBook<br/>web + API]
+    E -.->|"/projects/next-app"| N[Next project]
+    subgraph I[" Internal network · no internet "]
+      DB[(SQL Server)]
+      R[(Redis)]
+    end
+    A --> DB
+    A --> R
+  end
+
+  class E accent
+  class N muted

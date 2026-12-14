@@ -1,0 +1,11 @@
+flowchart TB
+  classDef accent fill:#2a2416,stroke:#e5ac1f,color:#f3e6c4
+
+  W1([Every week]) --> L{Already<br/>running?}
+  L -->|yes| SK[Skip]
+  L -->|no| W2[Save + stop<br/>game server]
+  W2 --> W3[Install OS updates]
+  W3 --> W4[Reboot]
+  W4 --> W5([Services start<br/>on boot])
+
+  class L accent

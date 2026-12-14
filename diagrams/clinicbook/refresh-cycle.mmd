@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant B as Browser (axios)
+    participant A as API
+    participant DB as SQL Server
+
+    B->>A: POST /auth/login (email + password)
+    A->>DB: verify Argon2id hash (constant-time)
+    A-->>B: access JWT (60 min) + refresh token (7 days)
+    Note over B: both stored, Bearer header<br/>attached by request interceptor
+
+    B->>A: GET /appointments/my (Bearer expired)
+    A-->>B: 401 Unauthorized
+    rect rgba(229, 172, 31, 0.07)
+    Note over B: response interceptor catches the 401<br/>(_retry flag prevents loops)
+    B->>A: POST /auth/refresh (refresh token)
+    A->>DB: validate: exists, not expired,<br/>not revoked, patient not deleted
+    A->>DB: revoke old token (rotation)
+    A-->>B: NEW access + NEW refresh pair
+    B->>A: GET /appointments/my (new Bearer) · retried automatically
+    end
+    A-->>B: 200 OK

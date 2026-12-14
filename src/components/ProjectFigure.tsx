@@ -15,14 +15,24 @@ export default function ProjectFigure({
 }) {
   // Portrait media (diagrams, mobile shots) is capped instead of filling the
   // column: at full width it would upscale past its intrinsic pixels and run
-  // absurdly tall. Its `sizes` follows the cap (max-w-xl is 576px) and falls
-  // back to the caller's value below that breakpoint.
+  // absurdly tall. Images flagged `diagram` get a tighter cap still, landscape
+  // ones included (the case study also keeps them in its 768px text column). `sizes` follows whichever cap applies and falls back to the
+  // caller's value below that breakpoint.
   const portrait = item.height > item.width;
+  // Diagrams get a tighter cap than screenshots in both orientations.
+  const diagram = item.type === "image" && item.diagram === true;
+  const cap = portrait
+    ? diagram
+      ? { className: " mx-auto w-full max-w-md", px: 448 }
+      : { className: " mx-auto w-full max-w-xl", px: 576 }
+    : diagram
+      ? { className: " mx-auto w-full max-w-3xl", px: 768 }
+      : null;
 
   return (
     <figure
       className={`overflow-hidden rounded-2xl border border-border${
-        portrait ? " mx-auto w-full max-w-xl" : ""
+        cap ? cap.className : ""
       }`}
     >
       {item.type === "image" ? (
@@ -31,7 +41,7 @@ export default function ProjectFigure({
           alt={item.alt}
           width={item.width}
           height={item.height}
-          sizes={portrait ? `(min-width: 640px) 576px, ${sizes}` : sizes}
+          sizes={cap ? `(min-width: 640px) ${cap.px}px, ${sizes}` : sizes}
           preload={preload}
           className="h-auto w-full"
         />

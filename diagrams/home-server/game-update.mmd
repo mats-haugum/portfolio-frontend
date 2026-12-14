@@ -1,0 +1,14 @@
+flowchart TB
+  classDef accent fill:#2a2416,stroke:#e5ac1f,color:#f3e6c4
+  classDef muted fill:#1a1c21,stroke:#3d3a35,color:#9a9488
+
+  T([Every 15 minutes]) --> C{New build?}
+  C -->|no| Z[Do nothing ·<br/>no restart]
+  C -->|yes| S1[Save world over RCON<br/>+ stop the server]
+  S1 --> S2[Update with SteamCMD]
+  S2 --> S3[Fresh backup<br/>while stopped]
+  S3 --> S4[Start + wait until it<br/>answers on RCON]
+  S4 --> OK([Back online])
+
+  class C accent
+  class Z muted

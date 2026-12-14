@@ -1,0 +1,18 @@
+flowchart TB
+    classDef accent fill:#2a2416,stroke:#e5ac1f,color:#f3e6c4
+
+    client([Browser]) --> cf[Cloudflare edge<br/>TLS · CDN · WAF]
+    cf --> tunnel[cloudflared tunnel<br/>outbound-only connection]
+    tunnel --> edge[edge Caddy<br/>routes by path, strips /projects/clinicbook]
+    edge --> web[app Caddy<br/>React SPA + /api/* proxy]
+    web --> api[ASP.NET Core API<br/>Kestrel :8080]
+    subgraph internal [" internal Docker network · no internet access "]
+        db[(SQL Server 2022)]
+        cache[(Redis 7)]
+    end
+    api --> db
+    api --> cache
+    gh([GitHub push]) --> ci[GitHub Actions CI<br/>build + integration tests]
+    ci -.->|"on success, HMAC-signed webhook"| edge
+
+    class edge accent

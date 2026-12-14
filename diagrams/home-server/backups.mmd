@@ -1,0 +1,12 @@
+flowchart TB
+  classDef accent fill:#2a2416,stroke:#e5ac1f,color:#f3e6c4
+
+  N([Nightly timer]) --> BK
+  U([Game update job]) --> BK
+  BK[BorgBackup<br/>saves · config · scripts]
+  BK --> D1[(Drive 1)]
+  BK --> D2[(Drive 2)]
+  D1 --> PR[Prune<br/>7 daily · 4 weekly · 6 monthly]
+  D2 --> PR
+
+  class BK accent

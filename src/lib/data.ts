@@ -25,11 +25,11 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Mats Haugum",
-  role: "Backend / Fullstack Developer",
+  role: "Backend Developer & IT Generalist",
   summary:
-    "Backend is my main focus - robust services with well-documented, predictable APIs - I'm comfortable anywhere in the stack, from database design to the frontend on top.",
+    "IT has been a part of my life for as long as I can remember. It started when I was a kid - hosting LAN parties and setting up the network for them, modding games, and building and repairing computers for friends and family. Since then I've worked as a telecom technician, studied network and IT security, and now build backend systems, and at home I run my own Linux server that hosts my projects. AI and backend are my main interests at the moment, but I enjoy any problem that crosses the line between code, servers and networks. In short: a jack-of-all-trades in IT.",
   stack: ["C#", "ASP.NET Core", ".NET Framework", "Entity Framework", "Node.js", "Express.js", "Sequelize", "SQL Server", "React", "Next.js", "TypeScript", "HTML"],
-  interests: ["climbing", "technology", "science", "psychology"],
+  interests: ["climbing", "technology", "science", "math", "psychology"],
 };
 
 export interface ExpertiseArea {
@@ -68,6 +68,7 @@ export const expertise: readonly ExpertiseArea[] = [
       "SQL Server",
       "MySQL",
       "MongoDB",
+      "Redis",
       "Database Design",
       "ETL",
       "Azure Data Factory",
@@ -89,17 +90,37 @@ export const expertise: readonly ExpertiseArea[] = [
   {
     title: "Infrastructure & Cloud",
     description:
-      "Setting up and running the servers, networks and cloud resources that applications run on, on both Linux and Windows.",
+      "Setting up and running the servers, networks and cloud resources that applications run on - including my own Linux server, which hosts my projects and runs itself on a schedule.",
     tags: [
       "Linux Server",
+      "systemd",
+      "Bash",
+      "Docker Compose",
+      "Caddy",
+      "Reverse Proxy",
+      "Cloudflare Tunnel",
+      "BorgBackup",
+      "UFW",
       "Microsoft Servers",
       "Network Administration",
-      "Cloud Networking",
-      "Virtual Machines",
       "Virtualization",
       "Azure",
-      "Cloud Services",
-      "Cloud Storage",
+    ],
+  },
+  {
+    title: "Self-hosting & AI",
+    description:
+      "Running my own services end to end - from the hardware and OS up to the app - including local language models, so data never has to leave the machine.",
+    tags: [
+      "Self-hosting",
+      "Homelab",
+      "Local LLMs",
+      "llama.cpp",
+      "Model Quantization",
+      "Vulkan / GPU Inference",
+      "Prompt Design",
+      "AI-Assisted Development",
+      "Proton / Wine",
     ],
   },
   {
@@ -107,9 +128,11 @@ export const expertise: readonly ExpertiseArea[] = [
     description:
       "The habits and tooling that keep a codebase maintainable as it grows, and the workflows that keep a team shipping.",
     tags: [
-      "AI-Assisted Development",
       "Git",
       "Docker",
+      "GitHub Actions",
+      "CI/CD",
+      "Integration Testing",
       "Jira",
       "Agile",
       "TDD",
@@ -132,6 +155,9 @@ interface MediaBase {
 
 export interface ProjectImage extends MediaBase {
   type: "image";
+  // Diagrams are shown smaller than screenshots: they're rendered at 2x with
+  // large text, so they stay readable at a narrower width (see ProjectFigure).
+  diagram?: boolean;
 }
 
 // Screencasts are webm only - the poster is what iOS Safari falls back to, so it's required.
@@ -270,11 +296,12 @@ export const projects: readonly Project[] = [
           media: [
             {
               type: "image",
-              src: "/projects/clinicbook/auto-refresh.avif",
+              src: "/projects/clinicbook/refresh-cycle.avif",
+              diagram: true,
               alt: "A sequence diagram between the browser, the API, and SQL Server: login returns an access JWT and a refresh token, a later request fails with 401, the response interceptor posts the refresh token, the API validates and revokes it, issues a new pair, and the original request is retried automatically.",
               caption: "The refresh cycle: a 401 is caught, tokens are rotated, and the request is retried",
-              width: 1613,
-              height: 1186,
+              width: 1568,
+              height: 1048,
             },
           ],
         },
@@ -288,12 +315,144 @@ export const projects: readonly Project[] = [
           media: [
             {
               type: "image",
-              src: "/projects/clinicbook/infrastructure.avif",
+              src: "/projects/clinicbook/request-path.avif",
+              diagram: true,
               alt: "A flowchart of the request path: browser to Cloudflare edge (TLS, CDN, WAF), to a cloudflared tunnel making an outbound-only connection, to the edge Caddy that routes by path and strips /projects/clinicbook, to the app Caddy serving the React SPA and proxying /api/*, to the ASP.NET Core API on Kestrel port 8080. The API talks to SQL Server 2022 and Redis 7 on an internal Docker network with no internet access. A GitHub push sends an HMAC-signed webhook to the edge Caddy.",
               caption:
                 "Request path in, HMAC-signed deploy webhook on the side - no open inbound ports",
-              width: 623,
-              height: 1186,
+              width: 986,
+              height: 1682,
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "home-server",
+    status: "live",
+    title: "Self-Hosted Home Server",
+    context: "Personal project - running since 2026",
+    description:
+      "An Ubuntu server I run and maintain myself. It hosts my web projects behind a shared edge with no open inbound ports, deploys them automatically from GitHub, and runs a Windows-only game server under Proton that keeps itself updated and backed up without me logging in.",
+    tags: [
+      "Ubuntu Server",
+      "systemd",
+      "Bash",
+      "Python",
+      "Docker Compose",
+      "Caddy",
+      "Cloudflare Tunnel",
+      "Webhooks",
+      "BorgBackup",
+      "cron",
+      "Proton / Wine",
+      "UFW",
+    ],
+    href: null,
+    demo: null,
+    demoNote: null,
+    caseStudy: {
+      overview:
+        "This server is where everything I host actually runs. I set it up and keep it running myself, and I treat it like a small production system: services start on boot, updates and backups happen on a schedule, and when something breaks I find the cause instead of restarting until it goes away. This page covers how it's put together and a few of the problems I've tracked down along the way.",
+      ogImage: null,
+      sections: [
+        {
+          heading: "One edge for every project",
+          body: [
+            "Every web project on the server sits behind the same front door: one Cloudflare Tunnel and one Caddy reverse proxy that route by URL path. The tunnel only makes outbound connections, so the router forwards nothing and the home IP never shows up in DNS. Adding a new project is one routing block and a shared Docker network - the projects themselves don't need to know they're served under a subpath.",
+            "The host firewall is on, and the internal services - databases, caches, the deploy listener - are bound so that only the things that need them can reach them.",
+          ],
+          media: [
+            {
+              type: "image",
+              src: "/projects/home-server/edge.avif",
+              diagram: true,
+              alt: "A flowchart: a visitor reaches Cloudflare's edge, which talks to my server only through an outbound-only tunnel. Inside the server, which has no inbound ports open, an edge reverse proxy routes /projects/clinicbook to the ClinicBook web app and API, with room for the next project. ClinicBook's SQL Server and Redis sit on an internal network with no internet access.",
+              caption: "One tunnel and one reverse proxy in front of every project",
+              width: 920,
+              height: 1666,
+            },
+          ],
+        },
+        {
+          heading: "Deploys without SSH",
+          body: [
+            "A small webhook service on the server receives GitHub's workflow events and checks each one's HMAC signature before doing anything. It only redeploys when the CI run passed on main, and then rebuilds that project's Compose stack at the exact commit that was tested. A public demo database is also reset every night, so the live ClinicBook demo always starts clean.",
+          ],
+          media: [
+            {
+              type: "image",
+              src: "/projects/home-server/deploy.avif",
+              diagram: true,
+              alt: "A flowchart: a push to main runs integration tests in GitHub Actions, which sends a signed webhook. If the signature is invalid the request is rejected. If the tests did not pass, it is ignored and production is untouched. Otherwise the server rebuilds the exact commit that passed and it goes live.",
+              caption: "Only a signed, green build on main ever reaches production",
+              width: 998,
+              height: 1954,
+            },
+          ],
+        },
+        {
+          heading: "A Windows-only service on Linux",
+          body: [
+            "The server also runs a Palworld dedicated server. I moved it from a Docker image of the native Linux build to the Windows build running under Proton, because it has a better track record for stability than the native Linux server. The move meant migrating the save data and checking it byte for byte before switching over. It runs as a systemd service that starts on boot.",
+            "Every 15 minutes a timer checks the latest build ID on Steam and does nothing unless there's a new one. When there is, it saves the world over RCON, stops the server, updates it, takes a fresh backup while everything is stopped, starts it again and polls until it answers. I wrote the RCON client myself in Python, since there wasn't one on the server - it's a small binary protocol over TCP.",
+          ],
+          media: [
+            {
+              type: "image",
+              src: "/projects/home-server/game-update.avif",
+              diagram: true,
+              alt: "A flowchart: every 15 minutes the server checks for a new build. If there is none it does nothing. If there is, it saves the world over RCON and stops the server, updates with SteamCMD, takes a fresh backup while stopped, then starts the server and waits until it answers on RCON before it counts as back online.",
+              caption: "The update check - no new build, no restart",
+              width: 830,
+              height: 1672,
+            },
+          ],
+        },
+        {
+          heading: "Backups and patching",
+          body: [
+            "A nightly job backs up the game saves, configuration and my server scripts with BorgBackup to two separate drives, each with its own repository, and prunes them to 7 daily, 4 weekly and 6 monthly archives. Both the nightly backup and the update job use the same backup script, so retention never drifts between them.",
+            "Once a week the server saves and stops the game server cleanly, installs OS updates and reboots, with a lock file so two runs can never overlap.",
+          ],
+          media: [
+            {
+              type: "image",
+              src: "/projects/home-server/backups.avif",
+              diagram: true,
+              alt: "A flowchart: a nightly timer and the game update job both call the same BorgBackup script, which backs up game saves, configuration and scripts to two drives with their own repositories, then prunes each to 7 daily, 4 weekly and 6 monthly archives.",
+              caption: "Nightly backups to two drives",
+              width: 820,
+              height: 816,
+            },
+            {
+              type: "image",
+              src: "/projects/home-server/patching.avif",
+              diagram: true,
+              alt: "A flowchart: every week, if a previous run is still going the job skips. Otherwise it saves and stops the game server, installs OS updates and reboots, and services start again on boot.",
+              caption: "Weekly patching",
+              width: 746,
+              height: 1498,
+            },
+          ],
+        },
+        {
+          heading: "Problems I tracked down",
+          body: [
+            "The weekly update job had been silently dead for a month. A pasted heredoc had broken the script's first line, and because the server has no mail transfer agent, cron threw away every error it produced. Since then every scheduled job writes to a log file.",
+            "Restarting the game server sometimes hung forever. Wine processes from the previous run were left behind outside the service's control and blocked the new instance. I added a cleanup hook that runs every time the service stops, so a restart always starts from a clean state.",
+            "The CPU sat at 90 °C with the fan roaring at around 13% load. The governor said powersave, but the AMD energy-performance setting underneath was still on performance, which kept clocks pinned near max boost. Switching it to balance_power with a small systemd unit dropped it to about 52 °C at the same load, and it still boosts to full speed when real work comes in.",
+          ],
+          media: [
+            {
+              type: "image",
+              src: "/projects/home-server/debugging.avif",
+              diagram: true,
+              alt: "Three rows, each going from symptom to cause to fix. The weekly update job was silently dead for a month because a broken first line and no mail server meant cron discarded every error; now every scheduled job logs to a file. Game server restarts hung forever because leftover Wine processes from the last run blocked the new one; now a cleanup hook runs on every stop. The CPU ran at 90 \u00b0C on 13% load because the AMD energy setting was stuck on performance, pinning clocks at max boost; setting balance_power through systemd brought it to about 52 \u00b0C at the same load.",
+              caption: "Symptom, cause, fix",
+              width: 1568,
+              height: 722,
             },
           ],
         },

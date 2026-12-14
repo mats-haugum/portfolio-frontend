@@ -1,0 +1,14 @@
+flowchart TB
+  classDef accent fill:#2a2416,stroke:#e5ac1f,color:#f3e6c4
+  classDef stop fill:#2a1a1a,stroke:#b5534a,color:#e8c9c4
+
+  P([Push to main]) --> CI[GitHub Actions<br/>runs integration tests]
+  CI -->|"signed webhook"| W{Signature valid?}
+  W -->|no| X1[Rejected]
+  W -->|yes| G{Tests passed?}
+  G -->|no| X2[Ignored ·<br/>production untouched]
+  G -->|yes| B[Rebuild the exact<br/>commit that passed]
+  B --> L([Live])
+
+  class W,G accent
+  class X1,X2 stop
