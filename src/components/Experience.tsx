@@ -8,7 +8,7 @@ function TimelineList({ entries }: { entries: readonly TimelineEntry[] }) {
       {entries.map((item, i) => (
         <Reveal
           key={`${item.org}-${item.title}`}
-          delay={i * 0.1}
+          delay={Math.min(i, 2) * 0.1}
           className="grid gap-2 sm:grid-cols-[160px_1fr]"
         >
           <span className="font-mono text-sm uppercase tracking-widest text-muted">

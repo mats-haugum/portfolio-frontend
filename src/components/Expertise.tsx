@@ -11,7 +11,9 @@ export default function Expertise() {
         {expertise.map((item, i) => (
           <Reveal
             key={item.title}
-            delay={i * 0.1}
+            // Stagger by column, not list position: with i * 0.1 the last cards
+            // in a long grid waited most of a second after scrolling into view.
+            delay={(i % 2) * 0.1}
             // if you want to use hover effect: add hover:border-accent/50 to className
             className="rounded-2xl border border-border bg-surface p-6 transition-colors"
           >

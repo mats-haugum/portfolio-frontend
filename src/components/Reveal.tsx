@@ -36,7 +36,7 @@ export default function Reveal({
     <motion.div
       initial={animation.initial}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "0px" }}
       transition={animation.transition}
       className={className}
     >
