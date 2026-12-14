@@ -27,7 +27,7 @@ export const profile: Profile = {
   name: "Mats Haugum",
   role: "Backend Developer & IT Generalist",
   summary:
-    "IT has been a part of my life for as long as I can remember. It started when I was a kid - hosting LAN parties and setting up the network for them, modding games, and building and repairing computers for friends and family. Since then I've worked as a telecom technician, studied network and IT security, and now build backend systems, and at home I run my own Linux server that hosts my projects. AI and backend are my main interests at the moment, but I enjoy any problem that crosses the line between code, servers and networks. In short: a jack-of-all-trades in IT.",
+    "IT has been a part of my life for as long as I can remember. It started when I was a kid - hosting LAN parties, setting up networks, modding games, and building and repairing computers for friends and family. Since then I've worked as a telecom technician, studied network and IT security, and now build backend systems, and at home I run my own Linux server that hosts my projects. AI and backend are my main interests at the moment, but I enjoy any problem that crosses the line between code, servers and networks. In short: a jack-of-all-trades in IT.",
   stack: ["C#", "ASP.NET Core", ".NET Framework", "Entity Framework", "Node.js", "Express.js", "Sequelize", "SQL Server", "React", "Next.js", "TypeScript", "HTML"],
   interests: ["climbing", "technology", "science", "math", "psychology"],
 };
